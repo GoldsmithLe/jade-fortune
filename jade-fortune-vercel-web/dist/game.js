@@ -399,10 +399,23 @@ document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>{
 document.addEventListener('change',savePrefs);
 document.addEventListener('click',e=>{if(e.target.closest('#turbo,#sound,#audioToggle,#sample'))savePrefs()});
 async function launch(){
- let complete=0;
+ const splash=$('splash'),bar=$('loadProgress');
+ const opening=splash.querySelector('img').decode().catch(()=>{}).then(()=>new Promise(done=>{
+  const start=performance.now();
+  function frame(t){
+   const elapsed=Math.max(0,t-start);
+   bar.value=95*Math.min(1,elapsed/2200);
+   if(elapsed>=2200)done();else requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ }));
  const assets=['review.webp','logo.webp','lake.webp','dragon-expressions.webp'];
- await Promise.all(assets.map(async file=>{const image=new Image();image.src=file;try{await image.decode()}catch{}$('loadProgress').value=++complete}));
- $('splash').remove();recover();if(first&&!temple)teach();
+ await Promise.all(assets.map(async file=>{const image=new Image();image.src=file;try{await image.decode()}catch{}}));
+ await opening;
+ bar.value=100;
+ splash.classList.add('leaving');
+ await new Promise(done=>setTimeout(done,240));
+ splash.remove();recover();if(first&&!temple)teach();
 }
 launch();
 

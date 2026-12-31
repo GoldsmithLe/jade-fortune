@@ -346,3 +346,12 @@ body:not(.night) .dragon-plaque{background-size:80% auto}
 #inspect,#helpBalance{min-height:100%}
 #spin:disabled:not(.auto-running){cursor:default}
 #showcase button:focus-visible,#inspect:focus-visible,#helpBalance:focus-visible{outline:2px solid white}
+
+#splash{background:linear-gradient(#01262299,#001e1cda),url(temple.webp) center/cover;place-content:stretch;gap:0;transition:opacity .24s;isolation:isolate}
+#splash::before{content:"";position:absolute;inset:0;backdrop-filter:blur(28px);z-index:-1}
+#splash img{position:absolute;height:100%;width:100%;object-fit:contain;mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);mask-size:calc(100dvh * .5624) 100%;mask-position:center;mask-repeat:no-repeat}
+#splash small,#loadProgress{position:absolute;bottom:max(6%,env(safe-area-inset-bottom));color:#ffedb2;text-shadow:0 2px 4px black;letter-spacing:.08em}
+#loadProgress{bottom:max(11%,calc(env(safe-area-inset-bottom) + 28px));width:min(68vw,39vh);height:10px;border:1px solid #ffc96c;border-radius:20px;overflow:hidden;appearance:none;background:#012520}
+#loadProgress::-webkit-progress-bar{background:#012520}
+#loadProgress::-webkit-progress-value{background:linear-gradient(#fff8b3,#ffa521)}
+#splash.leaving{opacity:0}
