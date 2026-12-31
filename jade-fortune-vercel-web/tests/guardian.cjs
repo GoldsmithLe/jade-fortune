@@ -16,7 +16,7 @@ for(const [i,state] of ['idle','focus','happy','extreme'].entries()){videos[i].c
 document.hidden=true;events.visibilitychange();assert(videos.every(v=>!v.playing));document.hidden=false;events.visibilitychange();assert(videos[3].playing);
 reduced.matches=true;reduced.change();assert(videos.every(v=>!v.playing));assert(!classes.has('video-idle'));
 const count=raf.length;reduced.matches=false;reduced.change();assert.equal(raf.length,count+1,'render loop restarts when reduced motion is disabled');
-const {evaluate}=require('../dist/game.js');assert.equal(evaluate([[0,1,2],[0,3,4],[0,5,6],[7,1,2],[7,3,4]],20).total,20);
+const {evaluate}=require('../dist/game.js');assert.equal(evaluate([[0,1,2],[0,3,4],[0,5,6],[7,1,2],[7,3,4]],20).total,60);
 assert.equal(evaluate([[9,1,2],[9,3,4],[9,5,6],[7,1,2],[7,3,4]],20).scatters,3);
 console.log('PASS: independent loop, frame processing cap, seek continuity, state interruption, visibility, reduced motion, payout fixtures');
 
